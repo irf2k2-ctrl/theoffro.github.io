@@ -706,25 +706,25 @@ const associateData=[
 {city:'Bengaluru',state:'Karnataka',name:'Mr. Shakeel Ahmed',icon:'m-palace'},
 {city:'Mangalore',state:'Karnataka',name:'Mr. Siddique',icon:'m-lighthouse'},
 {city:'Hyderabad',state:'Telangana',name:'Mr. Rajesh',icon:'m-charminar'},
+{city:'Rayachoti',state:'Andhra Pradesh',name:'Mr. Mayana Irshad Ahamed',icon:'m-temple'},
+{city:'Kadapa',state:'Andhra Pradesh',name:'Mr. Mayana Irshad Ahamed',icon:'m-gate'},
 {city:'Chennai',state:'Tamil Nadu',name:'Mr. Stalin Rajesh',icon:'m-gopuram'},
 {city:'Nanded',state:'Maharashtra',name:'Mr. Mateen',icon:'m-gate'},
 {city:'Aurangabad',state:'Maharashtra',name:'Mr. Rizwan Siddique',icon:'m-gate'},
 {city:'Trichy',state:'Tamil Nadu',name:'Mr. Stalin',icon:'m-gopuram'},
 {city:'Kurnool',state:'Andhra Pradesh',name:'Mr. Ravi',icon:'m-gate'},
 {city:'Adoni',state:'Andhra Pradesh',name:'Mr. Kiran',icon:'m-fort'},
-{city:'Rayachoti',state:'Andhra Pradesh',name:'Mr. Mayana Irshad Ahamed',icon:'m-temple'},
-{city:'Kadapa',state:'Andhra Pradesh',name:'Mr. Mayana Irshad Ahamed',icon:'m-gate'},
 {city:'Hosapete',state:'Karnataka',name:'Mr. Ajay',icon:'m-temple'}
 ];
 const stateFilter=document.getElementById('stateFilter'),searchFilter=document.getElementById('associateSearch'),results=document.getElementById('associateResults');
 const domesticBlock=document.getElementById('domesticBlock'),intlBlock=document.getElementById('intlBlock'),intlRule=document.getElementById('intlRule');
-const PREVIEW=4;let showAll=false;const viewAllBtn=document.getElementById('viewAll');
+const PREVIEW=6;let showAll=false;const viewAllBtn=document.getElementById('viewAll');
 const scopeIndia=document.getElementById('scopeIndia'),scopeIntl=document.getElementById('scopeIntl');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function renderAssociates(){
  const state=stateFilter.value,q=searchFilter.value.trim().toLowerCase();
  const matched=associateData.filter(a=>(!state||a.state===state)&&(!q||[a.city,a.state,a.name].some(v=>v.toLowerCase().includes(q))));
- /* Initially only 4 cities; "View All Cities", a state selection or a search shows every matching city. */
+ /* Initially only 6 cities; "View All Cities", a state selection or a search shows every matching city. */
  const filtering=!!(state||q);
  const found=(showAll||filtering)?matched:matched.slice(0,PREVIEW);
  viewAllBtn.hidden=filtering||associateData.length<=PREVIEW;
